@@ -43,6 +43,12 @@ export function Footer({ locale }: { locale: Locale }) {
           <CurrentYear />
           {rightsAfter}
         </p>
+        <p className="text-sm text-muted sm:col-span-2" data-testid="footer-ai-note">
+          {footer.aiNote}{' '}
+          <Link href={routes.privacy} className="underline decoration-line hover:decoration-forest">
+            {footer.aiNoteLink}
+          </Link>
+        </p>
         <p className="text-sm text-muted sm:col-span-2" data-testid="footer-company">
           {COMPANY.legalName} · {format(footer.orgNumber, { orgNumber: COMPANY.orgNr })} · {COMPANY.address} ·{' '}
           {footer.contact}:{' '}

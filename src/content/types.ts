@@ -120,6 +120,8 @@ export type Dictionary = {
     contact: string
     rights: string // {year} {name}
     languageLabel: string
+    aiNote: string
+    aiNoteLink: string
   }
 }
 

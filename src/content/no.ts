@@ -260,8 +260,22 @@ export const no: Dictionary = {
       {
         heading: 'Hvem som behandler opplysningene',
         paragraphs: [
-          'Vi bruker databasetjenesten Supabase (datasenter i EU) og driftsplattformen Railway (datasenter i EU). Når vi tar i bruk en tjeneste for å sende e-post, behandler den også e-postadressen din for oss. Vi deler ikke opplysningene med andre og selger dem ikke.',
+          'Vi bruker databasetjenesten Supabase (datasenter i EU) og driftsplattformen Railway (datasenter i EU). Henvendelser fra bedrifter sendes til eiernes e-post gjennom e-posttjenesten Resend. Disse leverandørene behandler opplysningene bare på våre vegne og etter avtale med oss (databehandleravtale). Vi deler ikke opplysningene med andre og selger dem ikke.',
+          'Resend er et amerikansk selskap, og opplysningene i en henvendelse kan derfor bli behandlet i USA. Overføringen skjer på grunnlag av EU-kommisjonens standardkontrakter (personvernforordningen artikkel 46).',
           'Leverandørene av databasen og driftsplattformen lagrer kortvarige tekniske forespørselslogger (blant annet IP-adresse) av hensyn til sikkerhet og drift. Vi bruker ikke disse loggene til å følge deg.',
+        ],
+      },
+      {
+        heading: 'Informasjonskapsler',
+        paragraphs: [
+          'Den offentlige nettsiden setter ingen informasjonskapsler, og vi bruker ikke analyseverktøy eller annonsesporing. Bare ansatte som logger inn i det interne systemet får informasjonskapsler, og de er nødvendige for innloggingen.',
+        ],
+      },
+      {
+        heading: 'Kunstig intelligens',
+        paragraphs: [
+          'Nettsiden og systemet bak den er utviklet med hjelp av KI-verktøy (kunstig intelligens), og vi har kontrollert resultatet. Det finnes ingen chatbot eller annen KI på nettsiden som du kommuniserer med.',
+          'Opplysningene du sender oss, brukes ikke til å trene KI-modeller og sendes ikke til KI-tjenester. Vi tar ingen automatiserte avgjørelser om deg og lager ingen profiler (personvernforordningen artikkel 22).',
         ],
       },
       {
@@ -285,5 +299,7 @@ export const no: Dictionary = {
     contact: 'Kontakt',
     rights: '© {year} {name}',
     languageLabel: 'Språk',
+    aiNote: 'Nettsiden er utviklet med hjelp av KI-verktøy.',
+    aiNoteLink: 'Les mer i personvernerklæringen.',
   },
 }

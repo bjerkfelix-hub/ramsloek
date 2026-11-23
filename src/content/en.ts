@@ -260,8 +260,22 @@ export const en: Dictionary = {
       {
         heading: 'Who processes the information',
         paragraphs: [
-          'We use the database service Supabase (data centre in the EU) and the hosting platform Railway (data centre in the EU). Once we start using a service to send email, it will also process your email address on our behalf. We do not share the information with anyone else and we never sell it.',
+          'We use the database service Supabase (data centre in the EU) and the hosting platform Railway (data centre in the EU). Business inquiries are sent to the owners by email through the email service Resend. These providers process the information only on our behalf and under an agreement with us (data processing agreement). We do not share the information with anyone else and we never sell it.',
+          'Resend is a US company, so the information in an inquiry may be processed in the United States. The transfer is based on the European Commission’s standard contractual clauses (GDPR Article 46).',
           'The providers of the database and the hosting platform keep short-lived technical request logs (including IP address) for security and operation. We do not use these logs to follow you.',
+        ],
+      },
+      {
+        heading: 'Cookies',
+        paragraphs: [
+          'The public website sets no cookies, and we use no analytics or ad tracking. Only staff who sign in to the internal system get cookies, and those are necessary for signing in.',
+        ],
+      },
+      {
+        heading: 'Artificial intelligence',
+        paragraphs: [
+          'This website and the system behind it were built with the help of AI (artificial intelligence) tools, and we have reviewed the result. There is no chatbot or other AI on the website that you interact with.',
+          'The information you send us is not used to train AI models and is not sent to AI services. We make no automated decisions about you and create no profiles (GDPR Article 22).',
         ],
       },
       {
@@ -285,5 +299,7 @@ export const en: Dictionary = {
     contact: 'Contact',
     rights: '© {year} {name}',
     languageLabel: 'Language',
+    aiNote: 'This website was built with the help of AI tools.',
+    aiNoteLink: 'Read more in the privacy notice.',
   },
 }
