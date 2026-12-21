@@ -241,6 +241,8 @@ Sett disse miljøvariablene på tjenesten:
 
 `NEXT_PUBLIC_*`-variabler bygges inn ved build – endring krever ny deploy i Railway, ikke bare restart.
 
+Nettstedet ligger bak Cloudflare (proxy på, SSL «Full (strict)»). Sett i tillegg `REQUIRE_CLOUDFLARE=1`: da avviser appen (403) alle forespørsler som ikke kommer fra Cloudflare, f.eks. direkte til `ramsloek-production.up.railway.app`, slik at ingen kan gå utenom Cloudflare. Slås Cloudflare-proxyen av, må variabelen fjernes først, ellers blir nettstedet utilgjengelig.
+
 Node 22 er festet via `engines` i `package.json` og `.node-version`.
 
 ### 3. Første eier
