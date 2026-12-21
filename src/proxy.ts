@@ -1,11 +1,19 @@
+import { cameThroughCloudflare, requireCloudflare } from '@/lib/cloudflare'
 import { cookieOptions } from '@/lib/supabase/cookie-options'
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-// Refreshes the Supabase session cookies and sends signed-out visitors on /admin to /admin/login.
-// The public site is not matched; only /admin and /api/labels run through here.
-// This is an optimistic check only; pages re-verify via requireRole().
+// 1. With REQUIRE_CLOUDFLARE=1, turns away every request that did not come through Cloudflare, such as
+//    one sent straight to the *.up.railway.app address (bypassing Cloudflare's protection).
+// 2. On /admin and /api/labels, refreshes the Supabase session cookies and sends signed-out visitors to
+//    /admin/login. This is an optimistic check only; pages re-verify via requireRole().
 export async function proxy(request: NextRequest) {
+  if (requireCloudflare() && !cameThroughCloudflare(request.headers)) {
+    return new NextResponse('Forbidden', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8' } })
+  }
+  const { pathname } = request.nextUrl
+  if (!isAdminPath(pathname)) return NextResponse.next()
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !anonKey) {
@@ -28,7 +36,6 @@ export async function proxy(request: NextRequest) {
   })
 
   const { data } = await supabase.auth.getClaims()
-  const { pathname } = request.nextUrl
   // The label route answers 401 itself instead of redirecting to the login page.
   // /admin/login/lenke is where the login e-mail's link lands (signed out by definition).
   const isPublic =
@@ -45,6 +52,12 @@ export async function proxy(request: NextRequest) {
   return response
 }
 
+// The paths the previous matcher ('/admin/:path*', '/api/labels/:path*') covered.
+function isAdminPath(pathname: string): boolean {
+  return /^\/(admin|api\/labels)(\/|$)/.test(pathname)
+}
+
 export const config = {
-  matcher: ['/admin/:path*', '/api/labels/:path*'],
+  // Every request except build assets (hashed JS/CSS and optimized images), which hold nothing to protect.
+  matcher: ['/((?!_next/static|_next/image).*)'],
 }
